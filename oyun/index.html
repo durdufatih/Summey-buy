@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#151a33" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Kaos Arena</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ANA MENÜ -->
+  <section id="screen-home" class="screen">
+    <header class="topbar">
+      <div class="logo">💥 Kaos Arena</div>
+      <div class="wallet">
+        <span id="ui-trophies" class="pill">🏆 0</span>
+        <span id="ui-coins" class="pill">🪙 0</span>
+        <button id="btn-sound" class="icon-btn" aria-label="Ses">🔊</button>
+        <button id="btn-help" class="icon-btn" aria-label="Nasıl oynanır">❔</button>
+      </div>
+    </header>
+    <div class="home-grid">
+      <div class="card hero" id="hero"></div>
+      <div class="card daily" id="daily"></div>
+    </div>
+    <div class="row-2">
+      <div class="card">
+        <h3>🎮 Serbest Oyun</h3>
+        <div class="mode-list" id="mode-list"></div>
+      </div>
+      <div class="card">
+        <h3>📅 Mini Takvimi</h3>
+        <div id="history"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KARAKTERLER -->
+  <section id="screen-chars" class="screen">
+    <header class="topbar">
+      <button id="btn-back" class="btn small">◀ Geri</button>
+      <div class="logo">Karakterler</div>
+      <span id="chars-coins" class="pill">🪙 0</span>
+    </header>
+    <div id="char-grid" class="char-grid"></div>
+  </section>
+
+  <!-- OYUN -->
+  <section id="screen-game" class="screen">
+    <canvas id="game"></canvas>
+    <div id="hud-top">
+      <div id="hud-timer">0:00</div>
+      <div id="hud-score"></div>
+    </div>
+    <div id="hud-feed"></div>
+    <div id="hud-msg"></div>
+    <div id="hud-banner"></div>
+    <button id="btn-pause" class="icon-btn" aria-label="Duraklat">⏸</button>
+    <button id="btn-super" aria-label="Süper"><span id="super-fill"></span><span class="sup-ico">⭐</span></button>
+    <div id="intro"></div>
+    <div id="pause" class="overlay">
+      <div class="modal">
+        <h2>⏸ Duraklatıldı</h2>
+        <button id="btn-resume" class="btn play">Devam Et</button>
+        <button id="btn-quit" class="btn">Ana Menü</button>
+      </div>
+    </div>
+    <div id="result" class="overlay">
+      <div class="modal">
+        <div id="result-title" class="result-title"></div>
+        <div id="result-char"></div>
+        <div id="result-lines"></div>
+        <div class="btn-row">
+          <button id="btn-again" class="btn play">Tekrar ▶</button>
+          <button id="btn-menu" class="btn">Ana Menü</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YARDIM -->
+  <div id="help" class="overlay">
+    <div class="modal help">
+      <h2>❔ Nasıl Oynanır?</h2>
+      <p><b>📱 Telefonda:</b> Ekranın <b>sol</b> yarısına dokunup sürükle → yürü. <b>Sağ</b> yarısına dokunup sürükle → nişan al, bırak → ateş et.
+        Sağ tarafa kısaca dokunursan en yakın düşmana <b>otomatik nişan</b> alır.
+        ⭐ butonu dolunca <b>süper</b> yeteneğini kullan (butondan sürükleyerek nişan alabilirsin).</p>
+      <p><b>💻 Bilgisayarda:</b> WASD ile yürü, fareyle nişan al, sol tıkla ateş et. Sağ tık / Boşluk → süper. Esc → duraklat.</p>
+      <p><b>💡 İpuçları:</b> 3 mermin var, kendiliğinden dolar. Bir süre hasar almazsan canın yenilenir. Çalıların içinde düşmanlar seni göremez!
+        Rakiplere hasar verdikçe süper dolar.</p>
+      <p><b>🔥 Günün Mini'si:</b> Her gün gece yarısı yeni bir mod + özel kural + harita + günün kahramanı gelir.
+        Günün ilk zaferi bonus altın verir, 3 zaferde günlük sandık açılır. Her gün kazanarak serini büyüt!</p>
+      <button id="btn-help-close" class="btn play">Anladım!</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

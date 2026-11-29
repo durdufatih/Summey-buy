@@ -54,3 +54,48 @@ js/paragraphs-data.js   Seviye seviye pratik paragrafları
 `js/paragraphs-data.js` dosyasındaki ilgili seviyenin `paragraphs` dizisine
 yeni bir nesne ekleyin; her cümle için `tr` ve `en` alanlarını doldurmanız
 yeterlidir.
+
+---
+
+# 💥 Kaos Arena — Android Oyunu
+
+Özgün karakterlerle hızlı, yukarıdan görünümlü arena savaş oyunu. **Her gün gece yarısı
+yeni bir "Günün Mini'si"** gelir: farklı mod + özel kural + yeni harita + günün kahramanı.
+
+## 📱 Telefona indirme (APK)
+
+1. Depodaki **Releases → "Kaos Arena — Android APK"** sayfasını telefonda aç.
+2. **KaosArena.apk** dosyasına dokunup indir, sonra aç.
+3. Android "bilinmeyen kaynaklar" izni sorarsa izin ver ve **Yükle**'ye bas.
+
+APK, `oyun/` veya `android/` klasöründe değişiklik olduğunda GitHub Actions ile
+otomatik derlenir (`.github/workflows/android-apk.yml`). Yeni sürüm eskisinin üzerine kurulur.
+
+> `android/kaos-arena.keystore` yalnızca kişisel kurulumlar içindir (şifresi açıkta);
+> Google Play'e yüklemek için kendi gizli anahtarınızla imzalayın.
+
+## Karakterler
+
+| | Karakter | Rol | Süper |
+|---|---|---|---|
+| ⚡ | Volt | Şimşek Nişancı | Fırtına — 3 düşmana yıldırım |
+| 🪨 | Granit | Taş Tank | Deprem — savurup sersemletir |
+| 🧚 | Lumi | Işık Şifacısı | Işık Bahçesi — iyileştirme alanı |
+| 🐸 | Zıpzıp | Bomba Kurbağa | Mega Zıplama — duvar üstünden atlar |
+| 🔥 | Kor | Alev Suikastçı | Alev Atılışı — ileri atılır |
+| 🐧 | Pengo | Buz Kontrolcü | Buz Fırtınası — çevresini dondurur |
+| 🍄 | Sporik | Mantar Mühendis | Mantar Kule — otomatik kule diker |
+| 🦖 | Rexo | Ateş Dinozoru | Öfke Modu — hız + güç |
+
+## Modlar
+
+💎 Kristal Avı · ☠️ Son Kalan · 👹 Dev Avı (boss) · 🧟 Dalga Savunması · 🥊 Tek Can · 🪙 Altın Yağmuru
+
+Günlük kurallar: Turbo, Dev Mermiler, Süper Yağmuru, Cam Toplar, Karanlık Gece,
+Şifa Kaynakları, Sınırsız Cephane, Patlayan Veda.
+
+## Tarayıcıda deneme
+
+```bash
+cd oyun && python3 -m http.server 8000   # http://localhost:8000
+```

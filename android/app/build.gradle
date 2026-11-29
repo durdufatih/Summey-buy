@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.kaosarena.game'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.kaosarena.game'
+        minSdk 24
+        targetSdk 34
+        versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '1')
+        versionName "1.0." + (System.getenv('VERSION_CODE') ?: '1')
+    }
+
+    // Sabit imza anahtarı: yeni sürümler eskisinin üzerine kurulabilsin diye.
+    signingConfigs {
+        release {
+            storeFile file('../kaos-arena.keystore')
+            storePassword 'kaosarena'
+            keyAlias 'kaos'
+            keyPassword 'kaosarena'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    // Oyun dosyaları doğrudan oyun/ klasöründen APK'ya girer (tek kaynak).
+    sourceSets {
+        main {
+            assets.srcDirs = ['../../oyun']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
