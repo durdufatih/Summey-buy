@@ -26,7 +26,7 @@ dalvik-exchange --dex --output="$B/classes.dex" "$B/classes"
 
 # 3) Hizala + imzala
 zipalign -f 4 "$B/unsigned.apk" "$B/aligned.apk"
-apksigner sign --ks kaos-arena.keystore --ks-pass pass:kaosarena --key-pass pass:kaosarena --ks-key-alias kaos \
+apksigner sign --ks kaos-arena.keystore --ks-pass pass:kaosarena --key-pass pass:kaosarena --ks-key-alias kaos --v4-signing-enabled false \
   --out "$OUT" "$B/aligned.apk"
 apksigner verify "$OUT"
 echo "APK hazır: $OUT ($(du -h "$OUT" | cut -f1))"
