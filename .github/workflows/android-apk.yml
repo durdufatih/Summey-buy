@@ -25,25 +25,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
+      - name: Android araçlarını kur
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq aapt apksigner dalvik-exchange zipalign android-sdk-platform-23 default-jdk-headless
 
       - name: APK derle
         env:
           VERSION_CODE: ${{ github.run_number }}
-        run: |
-          gradle -p android assembleRelease --no-daemon --stacktrace
-          mkdir -p out
-          cp android/app/build/outputs/apk/release/app-release.apk out/KaosArena.apk
-          ls -la out
+          OUT: ../out/KaosArena.apk
+        run: android/build-apk.sh
 
       - name: Artifact olarak yükle
         uses: actions/upload-artifact@v4

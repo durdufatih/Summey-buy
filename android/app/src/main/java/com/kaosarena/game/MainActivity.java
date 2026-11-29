@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -81,8 +82,11 @@ public class MainActivity extends Activity {
     @Override
     public void onBackPressed() {
         // Oyun içindeki geri davranışını sor (duraklat / menüye dön); oyun "false" derse uygulamadan çık.
-        web.evaluateJavascript("(window.kaosBack && window.kaosBack()) ? 'y' : 'n'", value -> {
-            if (value == null || !value.contains("y")) finish();
+        web.evaluateJavascript("(window.kaosBack && window.kaosBack()) ? 'y' : 'n'", new ValueCallback<String>() {
+            @Override
+            public void onReceiveValue(String value) {
+                if (value == null || !value.contains("y")) finish();
+            }
         });
     }
 }

@@ -64,12 +64,19 @@ yeni bir "Günün Mini'si"** gelir: farklı mod + özel kural + yeni harita + g�
 
 ## 📱 Telefona indirme (APK)
 
-1. Depodaki **Releases → "Kaos Arena — Android APK"** sayfasını telefonda aç.
-2. **KaosArena.apk** dosyasına dokunup indir, sonra aç.
-3. Android "bilinmeyen kaynaklar" izni sorarsa izin ver ve **Yükle**'ye bas.
+1. Telefonda GitHub'da **`apk/KaosArena.apk`** dosyasını aç ve **İndir** (⬇) düğmesine bas.
+2. İnen dosyayı aç. Android "bilinmeyen kaynaklar" izni sorarsa izin ver ve **Yükle**'ye bas.
+3. "Play Protect" uyarısı çıkarsa **Yine de yükle**'yi seç (uygulama Play Store dışından geldiği için).
 
-APK, `oyun/` veya `android/` klasöründe değişiklik olduğunda GitHub Actions ile
-otomatik derlenir (`.github/workflows/android-apk.yml`). Yeni sürüm eskisinin üzerine kurulur.
+APK'yı yeniden derlemek için (Gradle gerekmez):
+
+```bash
+sudo apt-get install aapt apksigner dalvik-exchange zipalign android-sdk-platform-23 default-jdk
+android/build-apk.sh        # çıktı: apk/KaosArena.apk
+```
+
+GitHub Actions açıksa aynı betik her değişiklikte çalışıp APK'yı Releases sayfasına da koyar.
+Yeni sürüm eskisinin üzerine kurulur, kayıtlar korunur.
 
 > `android/kaos-arena.keystore` yalnızca kişisel kurulumlar içindir (şifresi açıkta);
 > Google Play'e yüklemek için kendi gizli anahtarınızla imzalayın.
