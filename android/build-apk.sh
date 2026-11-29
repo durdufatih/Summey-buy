@@ -15,7 +15,7 @@ cp -r ../oyun/. "$B/assets/"
 
 # 1) Kaynaklar + R.java
 aapt package -f -m -J "$B/gen" -M app/src/main/AndroidManifest.xml -S app/src/main/res -I "$ANDROID_JAR" \
-  --min-sdk-version 21 --target-sdk-version 23 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
+  --min-sdk-version 21 --target-sdk-version 34 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
   -A "$B/assets" -F "$B/unsigned.apk"
 
 # 2) Java -> class -> dex
