@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Bilgi Kahramanı Zıpzıp</title>
-<meta name="claude:search" content="Birinci sınıf çocukları için sesli okunan genel yetenek soruları oyunu. Çocuk sayma, toplama, örüntü, renk ve hayvan sorularını cevaplar; her doğru cevapta pelerinli kahraman Zıpzıp uçma, kalkan, ateş topu gibi animasyonlu süper güçler kazanır. Renkli, büyük düğmeli, telefona uygun bir eğitim oyunu.">
+<meta name="claude:search" content="Birinci sınıf çocukları için BİLSEM tarzı, sesli okunan genel yetenek soruları oyunu. Çocuk matris, şekil örüntüsü, analoji, ayna, küp sayma ve bellek sorularını cevaplar; deneme sınavı modu vardır; her doğru cevapta pelerinli kahraman Zıpzıp uçma, kalkan, ateş topu gibi animasyonlu süper güçler kazanır. Renkli, büyük düğmeli, telefona uygun bir eğitim oyunu.">
 <style>
   :root{
     --bg1:#6a4cd6; --bg2:#3aa0e8; --card:#ffffff; --ink:#2b2350;
@@ -36,9 +36,9 @@
   .pw.new{animation:pop .7s ease 2}
 
   /* ---------- stage & hero ---------- */
-  .stage{position:relative;flex:0 0 36%;min-height:190px;display:flex;align-items:flex-end;justify-content:center;overflow:visible}
+  .stage{position:relative;flex:0 0 23%;min-height:140px;display:flex;align-items:flex-end;justify-content:center;overflow:visible}
   .ground{position:absolute;left:-12px;right:-12px;bottom:0;height:26px;background:radial-gradient(ellipse at center,rgba(0,0,0,.22),transparent 70%)}
-  .hero{position:relative;width:150px;height:170px;z-index:3;transform-origin:50% 100%;animation:idle 2.4s ease-in-out infinite}
+  .hero{position:relative;width:105px;height:120px;z-index:3;transform-origin:50% 100%;animation:idle 2.4s ease-in-out infinite}
   .hero svg{width:100%;height:100%;overflow:visible}
   .hero .wings,.hero .crown,.hero .mask,.hero .boots-glow{display:none}
   .hero.has-wings .wings{display:block}
@@ -65,9 +65,29 @@
   .speak{flex:0 0 auto;width:54px;height:54px;border-radius:50%;background:var(--gold);font-size:26px;box-shadow:0 4px 0 #d9a21c}
   .speak:active{transform:translateY(3px);box-shadow:0 1px 0 #d9a21c}
   .speak.talking{animation:pulse .8s ease-in-out infinite}
-  .visual{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:36px;line-height:1.25;letter-spacing:2px;
+  .visual{flex:1;min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:36px;line-height:1.25;letter-spacing:2px;
     background:#f3f0ff;border-radius:18px;padding:8px;overflow:hidden;word-break:break-word}
-  .visual.small{font-size:28px}
+  .visual svg{width:100%;height:100%;display:block}
+  .shadow{font-size:110px;filter:brightness(0);opacity:.82}
+  .memo{font-size:54px;letter-spacing:12px;line-height:1.3}
+  .va{font-size:30px;line-height:1.7;font-weight:900;letter-spacing:1px}
+  .rowq{font-size:clamp(28px,9vw,44px);letter-spacing:2px;white-space:nowrap}
+  .lr{display:flex;justify-content:space-between;font-size:14px;font-weight:900;color:#7a6bb5;letter-spacing:0;padding:0 6px}
+  .phead{display:flex;align-items:center;gap:8px}.phead .progress{flex:1}
+  .cat{font-size:13px;font-weight:900;color:#5b3cc4;background:#ece8fb;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .wait{grid-column:1/-1;text-align:center;font-size:40px;padding:8px;animation:pulse 1s infinite}
+  .opts.n3{grid-template-columns:1fr 1fr 1fr}
+  .opts.pics.n4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .opt.pic{position:relative;padding:8px 4px 4px;min-height:0}
+  .opt.pic svg{width:100%;height:64px;display:block}
+  .opts.large{flex:1;min-height:0;grid-template-columns:1fr 1fr!important;grid-auto-rows:minmax(0,1fr)}
+  .opts.large .opt.pic svg{height:100%;max-height:170px}
+  .opts.large .opt.emo{font-size:60px}
+  .opt .lt{position:absolute;left:7px;top:3px;font-size:12px;font-weight:900;opacity:.55}
+  .tag{margin:-6px 0 0;background:rgba(255,255,255,.22);padding:4px 14px;border-radius:999px;font-weight:800}
+  .big.alt{background:#fff;box-shadow:0 7px 0 #c9c2ee;font-size:21px;padding:14px 26px}
+  .res{margin:10px auto;border-collapse:collapse;font-size:15px;background:rgba(255,255,255,.15);border-radius:12px}
+  .res td{padding:4px 8px;text-align:left}.res td:last-child{text-align:right;font-weight:900}
   .visual:empty{display:none}
   .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .opt{min-height:62px;border-radius:18px;background:#eef3ff;font-size:24px;font-weight:900;box-shadow:0 5px 0 #c9d3f3;padding:6px}
@@ -148,10 +168,12 @@
   <section class="screen on" id="startScreen">
     <div class="center">
       <h1 class="title">Bilgi Kahramanı<br>Zıpzıp</h1>
+      <p class="tag">BİLSEM 1. sınıf hazırlık</p>
       <div class="start-hero" id="startHero"></div>
-      <p class="sub">Soruları doğru bil, Zıpzıp'a <b>süper güçler</b> kazandır!</p>
+      <p class="sub">BİLSEM tarzı genel yetenek soruları! Doğru bil, Zıpzıp'a <b>süper güçler</b> kazandır.</p>
       <p class="stats" id="startStats"></p>
-      <button class="big" id="startBtn">▶ Başla</button>
+      <button class="big" id="startBtn">▶ Alıştırma</button>
+      <button class="big alt" id="examBtn">📝 Deneme Sınavı (20 soru)</button>
       <button class="ghost" id="resetBtn">🔄 Baştan başla</button>
     </div>
   </section>
@@ -173,7 +195,7 @@
       <div class="fx" id="fx"></div>
     </div>
     <div class="card">
-      <div class="progress"><i id="prog"></i></div>
+      <div class="phead"><span class="cat" id="cat"></span><div class="progress"><i id="prog"></i></div></div>
       <div class="qhead">
         <div class="qtext" id="qtext"></div>
         <button class="speak" id="speakBtn" aria-label="Soruyu oku">🔊</button>
@@ -188,7 +210,7 @@
     <div class="center">
       <h1 class="title" id="endTitle">Tebrikler!</h1>
       <div class="start-hero" id="endHero"></div>
-      <p class="stats" id="endStats"></p>
+      <div class="stats" id="endStats"></div>
       <button class="big" id="againBtn">▶ Devam Et</button>
       <button class="ghost" id="endHomeBtn">🏠 Ana sayfa</button>
     </div>
@@ -315,155 +337,351 @@ const Save = {
   d: (() => { try { return JSON.parse(localStorage.getItem('zz_save')) || null; } catch (e) { return null; } })() || { powers: 0, stars: 0, level: 0, answered: 0 },
   put() { try { localStorage.setItem('zz_save', JSON.stringify(this.d)); } catch (e) {} }
 };
-
 /* =========================================================
-   SORULAR (1. sınıf genel yetenek)
+   SORULAR — BİLSEM 1. sınıf genel yetenek (tablet sınavı tarzı)
+   Matris, şekil örüntüsü, görsel/sözel analoji, ayna, döndürme,
+   katlama-simetri, küp sayma, şekil sayma, gölge, bellek,
+   dikkat, yön-konum, şifre ve terazi soruları.
    ========================================================= */
 const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const OBJ = [['🍎','elma'],['⚽','top'],['🎈','balon'],['🐥','civciv'],['⭐','yıldız'],['🍓','çilek'],['🐟','balık'],['🌸','çiçek'],['🚗','araba'],['🍪','kurabiye']];
+const ORD = ['birinci', 'ikinci', 'üçüncü', 'dördüncü', 'beşinci'];
 
+/* ---- şekil çizimi ---- */
+const COL = { kırmızı: '#ef4f5f', mavi: '#3a86ff', sarı: '#ffc83d', yeşil: '#2fbf71', mor: '#9b5de5', turuncu: '#ff8a3d' };
+const CN = Object.keys(COL);
+const SH = ['daire', 'kare', 'üçgen', 'yıldız', 'elmas', 'kalp'];
+const STAR = (() => { const p = []; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 18 : 42; p.push((Math.cos(a) * r).toFixed(1) + ',' + (Math.sin(a) * r).toFixed(1)); } return p.join(' '); })();
+const PATH = {
+  daire: '<circle r="38"/>', kare: '<rect x="-34" y="-34" width="68" height="68" rx="6"/>',
+  üçgen: '<polygon points="0,-40 40,32 -40,32"/>', yıldız: `<polygon points="${STAR}"/>`,
+  elmas: '<polygon points="0,-44 32,0 0,44 -32,0"/>', kalp: '<path d="M0,36 C-52,2 -36,-42 0,-18 C36,-42 52,2 0,36Z"/>',
+  ok: '<polygon points="0,-42 30,-6 11,-6 11,40 -11,40 -11,-6 -30,-6"/>'
+};
+const POS = { 1: [[50, 50, .9]], 2: [[27, 50, .44], [73, 50, .44]], 3: [[50, 27, .4], [27, 72, .4], [73, 72, .4]],
+  4: [[28, 28, .38], [72, 28, .38], [28, 72, .38], [72, 72, .38]], 5: [[25, 25, .32], [75, 25, .32], [50, 50, .32], [25, 75, .32], [75, 75, .32]] };
+const C0 = c => ({ sh: 'daire', col: 'mavi', n: 1, rot: 0, sz: 1, out: 0, ...c });
+const ck = c => { c = C0(c); return [c.sh, c.col, c.n, c.rot % 360, c.sz, c.out].join('|'); };
+function cellG(c, ox = 0, oy = 0) {
+  c = C0(c); const k = COL[c.col];
+  return POS[c.n].map(([x, y, s]) => { const sc = s * c.sz;
+    return `<g transform="translate(${ox + x} ${oy + y}) rotate(${c.rot}) scale(${sc})" fill="${c.out ? '#fff' : k}" stroke="${c.out ? k : '#2b2350'}" stroke-width="${(c.out ? 5 : 2.2) / sc}" stroke-linejoin="round">${PATH[c.sh]}</g>`; }).join('');
+}
+const cellSVG = c => `<svg viewBox="0 0 100 100">${cellG(c)}</svg>`;
+const box = (x, y, w = 100, h = 100, q = false) => q
+  ? `<rect x="${x + 3}" y="${y + 3}" width="${w - 6}" height="${h - 6}" rx="12" fill="#fff7d6" stroke="#ffc83d" stroke-width="4" stroke-dasharray="10 6"/><text x="${x + w / 2}" y="${y + h / 2 + 20}" text-anchor="middle" font-size="58" font-weight="900" fill="#d9a21c">?</text>`
+  : `<rect x="${x + 3}" y="${y + 3}" width="${w - 6}" height="${h - 6}" rx="12" fill="#fff" stroke="#d6d0f3" stroke-width="3"/>`;
+
+/* şekil değiştiriciler (yanlış seçenek üretmek için) */
+const M = {
+  sh: c => ({ ...c, sh: pick(SH.filter(s => s !== c.sh)) }),
+  col: c => ({ ...c, col: pick(CN.filter(s => s !== c.col)) }),
+  n: c => ({ ...c, n: pick([1, 2, 3, 4].filter(x => x !== (c.n || 1))) }),
+  rot: c => ({ ...c, rot: ((c.rot || 0) + pick([90, 180, 270])) % 360 })
+};
+function wrongs(ans, pre, muts, k = 3) {
+  const out = [], seen = new Set([ck(ans)]);
+  for (const p of pre) { const kk = ck(p); if (!seen.has(kk) && out.length < k) { seen.add(kk); out.push(p); } }
+  let g = 0;
+  while (out.length < k && g++ < 300) { const m = pick(muts)(ans), kk = ck(m); if (!seen.has(kk)) { seen.add(kk); out.push(m); } }
+  return out;
+}
+function Q(o) {
+  o.opts = shuffle(o.opts);
+  if (new Set(o.opts.map(x => x.t)).size !== o.opts.length) return null;
+  if (!o.opts.some(x => x.t === o.right)) return null;
+  return o;
+}
+const picQ = (o, ans, wr) => Q({ ...o, right: ck(ans), opts: [ans, ...wr].map(c => ({ t: ck(c), h: cellSVG(c) })) });
+const txtOpts = arr => arr.map(x => ({ t: String(x), s: String(x) }));
 function numOpts(ans, lo = 0, hi = 20) {
-  const s = new Set([ans]);
-  let guard = 0;
-  while (s.size < 4 && guard++ < 50) { const n = ans + R(-3, 3); if (n >= lo && n <= hi) s.add(n); }
-  while (s.size < 4) s.add(s.size + hi);
+  const s = new Set([ans]); let g = 0;
+  while (s.size < 4 && g++ < 60) { const n = ans + R(-3, 3); if (n >= lo && n <= hi) s.add(n); }
+  while (s.size < 4) s.add(hi + s.size);
   return [...s];
 }
-function mk(q, visual, opts, ans, extra = {}) {
-  // opts: dizi (string/sayı ya da {t,s}); ans: doğru seçeneğin değeri
-  const o = opts.map(x => typeof x === 'object' ? x : { t: String(x), s: String(x) });
-  const right = typeof ans === 'object' ? ans.t : String(ans);
-  return { q, visual, opts: shuffle(o), right, ...extra };
+
+/* ---- kareli desenler (ayna, döndürme, katlama) ---- */
+const gRot = p => { const r = p.length, c = p[0].length; return Array.from({ length: c }, (_, i) => Array.from({ length: r }, (_, j) => p[r - 1 - j][i])); };
+const gMirH = p => p.map(r => r.slice().reverse());
+const gMirV = p => p.slice().reverse();
+const gKey = p => p.map(r => r.join('')).join('/');
+const distinct = arr => new Set(arr.map(gKey)).size === arr.length;
+function randGrid(rows = 3, cols = 3, min = 3, max = 5) {
+  const p = Array.from({ length: rows }, () => Array(cols).fill(0));
+  shuffle([...Array(rows * cols).keys()]).slice(0, R(min, max)).forEach((k, i) => { p[Math.floor(k / cols)][k % cols] = i === 0 ? 2 : 1; });
+  return p;
 }
+const GC = ['#fff', '#3a86ff', '#ef4f5f'];
+const gridG = (p, x = 0, y = 0, s = 30) => p.map((row, r) => row.map((v, c) =>
+  `<rect x="${x + c * s}" y="${y + r * s}" width="${s}" height="${s}" fill="${GC[v]}" stroke="#8f86c4" stroke-width="2"/>`).join('')).join('');
+const gridSVG = p => `<svg viewBox="-4 -4 ${p[0].length * 30 + 8} ${p.length * 30 + 8}">${gridG(p)}</svg>`;
+const gridQ = (o, ans, wr) => Q({ ...o, right: gKey(ans), opts: [ans, ...wr].map(g => ({ t: gKey(g), h: gridSVG(g) })) });
+
+/* ---- emoji havuzları ---- */
+const ANIM = [['🐱', 'kedi'], ['🐶', 'köpek'], ['🐰', 'tavşan'], ['🐸', 'kurbağa'], ['🐻', 'ayı'], ['🦊', 'tilki'], ['🐼', 'panda'],
+  ['🐵', 'maymun'], ['🦁', 'aslan'], ['🐮', 'inek'], ['🐔', 'tavuk'], ['🐧', 'penguen']];
+const THINGS = ['🍎', '🚗', '⭐', '🎈', '🌸', '⚽', '🍌', '🐟', '🎁', '🌙', '🍓', '✏️', '🚀', '🧸', '🍦', '🔔', '☂️', '🎸', '🍐', '🦋'];
+const SHADOW = ['🐘', '🦒', '🐇', '🐢', '🐈', '🦆', '🐌', '🦋', '🚲', '✈️', '🎸', '🍐', '🌵', '⛄', '🦕', '🐓', '🐿️', '🦀', '🐬', '🍄', '🔑', '☂️', '🏠', '🚁'];
 
 const GEN = {
-  count() {
-    const [e, n] = pick(OBJ); const k = R(2, 10);
-    return mk(`Kaç tane ${n} var? Say bakalım!`, e.repeat(k), numOpts(k, 1, 12), k);
+  /* 1) Matris tamamlama 3x3 */
+  matrix() {
+    const v = R(0, 2), shs = shuffle(SH).slice(0, 3), cols = shuffle(CN).slice(0, 3);
+    const f = [(r, c) => ({ sh: shs[r], col: cols[c] }),
+               (r, c) => ({ sh: shs[r], col: cols[r], n: c + 1 }),
+               (r, c) => ({ sh: shs[(r + c) % 3], col: cols[r] })][v];
+    const mr = 2, mc = R(0, 2), ans = f(mr, mc);
+    let s = '';
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+      const x = c * 106, y = r * 106;
+      s += r === mr && c === mc ? box(x, y, 100, 100, true) : box(x, y) + cellG(f(r, c), x, y);
+    }
+    const why = ['Her satırda şekil aynı, her sütunda renk aynı.', 'Her satırda şekil sayısı bir, iki, üç diye artıyor.', 'Her satırda renk aynı ve üç şeklin her biri bir kez var.'][v];
+    return picQ({ cat: 'Matris', q: 'Tabloda boş kutuya hangisi gelmeli?', say: 'Tabloya dikkatlice bak. Soru işaretli boş kutuya hangisi gelmeli?',
+      v: `<svg viewBox="-2 -2 322 322">${s}</svg>`, why }, ans,
+      wrongs(ans, [f(mr, (mc + 1) % 3), f((mr + 1) % 3, mc), f(mr - 1, (mc + 2) % 3)], v === 1 ? [M.n, M.col, M.sh] : [M.sh, M.col]));
   },
-  add() {
-    const [e, n] = pick(OBJ); const a = R(1, 5), b = R(1, 5);
-    return mk(`${a} ${n} ile ${b} ${n} toplam kaç ${n} eder?`, `${e.repeat(a)} ➕ ${e.repeat(b)}`, numOpts(a + b, 1, 12), a + b);
-  },
-  addNum() {
-    const a = R(2, 10), b = R(1, 9);
-    return mk(`${a} artı ${b} kaç eder?`, `${a} + ${b} = ❓`, numOpts(a + b, 1, 20), a + b);
-  },
-  sub() {
-    const a = R(3, 9), b = R(1, a - 1);
-    const t = pick([
-      ['🎈', `${a} balon vardı. ${b} tanesi uçup gitti. Geriye kaç balon kaldı?`],
-      ['🍪', `Tabakta ${a} kurabiye vardı. Ali ${b} tanesini yedi. Kaç kurabiye kaldı?`],
-      ['🐦', `Dalda ${a} kuş vardı. ${b} tanesi uçtu. Dalda kaç kuş kaldı?`]
-    ]);
-    return mk(t[1], `${t[0].repeat(a)}<br>➖ ${t[0].repeat(b)}`, numOpts(a - b, 0, 10), a - b);
-  },
-  subNum() {
-    const a = R(5, 15), b = R(1, 5);
-    return mk(`${a} eksi ${b} kaç eder?`, `${a} − ${b} = ❓`, numOpts(a - b, 0, 20), a - b);
-  },
-  bigger() {
-    let a = R(1, 20), b = R(1, 20); while (b === a) b = R(1, 20);
-    const big = Math.random() < .5;
-    const ans = big ? Math.max(a, b) : Math.min(a, b);
-    return mk(`${a} ile ${b} sayılarından hangisi daha ${big ? 'büyük' : 'küçük'}?`, `${a}  ❔  ${b}`, [a, b], ans, { two: true });
-  },
-  nextNum() {
-    const step = pick([1, 1, 2, 5, 10]); const st = step === 10 ? 10 : step === 5 ? 5 : R(1, 6);
-    const seq = [0, 1, 2, 3].map(i => st + i * step); const ans = st + 4 * step;
-    return mk(`Sayılar sırayla gidiyor: ${seq.join(', ')}. Sıradaki sayı hangisi?`, `${seq.join(' , ')} , ❓`, numOpts(ans, 0, 60), ans);
-  },
-  before() {
-    const n = R(2, 19); const after = Math.random() < .5;
-    const ans = after ? n + 1 : n - 1;
-    return mk(`${n} sayısından hemen ${after ? 'sonra' : 'önce'} hangi sayı gelir?`, after ? `${n} → ❓` : `❓ → ${n}`, numOpts(ans, 0, 20), ans);
-  },
+
+  /* 2) Şekil örüntüsü */
   pattern() {
-    const sets = [['🔴','🔵'],['🍎','🍌'],['⭐','🌙'],['🐶','🐱'],['🟩','🟨'],['☀️','☁️']];
-    const [a, b] = pick(sets);
-    let seq, ans;
-    if (Math.random() < .5) { seq = [a, b, a, b, a]; ans = b; }
-    else { seq = [a, a, b, a, a]; ans = b; }
-    const wrong = pick(['🍇','🚗','🌸','⚽'].filter(x => x !== a && x !== b));
-    return mk('Örüntüyü devam ettir. Sıradaki hangisi olmalı?', seq.join(' ') + ' ❓',
-      [{ t: a, s: '' }, { t: b, s: '' }, { t: wrong, s: '' }], { t: ans }, { emo: true });
+    const v = R(0, 3); let seq, ans, pre, muts, why;
+    if (v === 0) {
+      const sh = pick(['ok', 'ok', 'üçgen', 'kalp']), col = pick(CN), st = pick([90, 90, 45]);
+      seq = [0, 1, 2, 3].map(i => ({ sh, col, rot: i * st })); ans = { sh, col, rot: 4 * st % 360 };
+      pre = [{ sh, col, rot: 3 * st % 360 }, { sh, col, rot: 5 * st % 360 }, { sh, col, rot: (4 * st + 180) % 360 }]; muts = [M.rot, M.col];
+      why = 'Şekil her adımda aynı yöne biraz dönüyor.';
+    } else if (v === 1) {
+      const sh = pick(SH), col = pick(CN);
+      seq = [1, 2, 3].map(n => ({ sh, col, n })); ans = { sh, col, n: 4 };
+      pre = [{ sh, col, n: 3 }, { sh, col, n: 5 }, { sh, col: pick(CN.filter(c => c !== col)), n: 4 }]; muts = [M.n];
+      why = 'Her adımda bir şekil daha ekleniyor.';
+    } else if (v === 2) {
+      const shs = shuffle(SH).slice(0, 3), cols = shuffle(CN).slice(0, 3), cy = [0, 1, 2].map(i => ({ sh: shs[i], col: cols[i] }));
+      seq = [0, 1, 2, 3, 4].map(i => cy[i % 3]); ans = cy[2];
+      pre = [cy[0], cy[1], { sh: shs[2], col: cols[0] }]; muts = [M.sh, M.col];
+      why = 'Üç şekil hep aynı sırayla tekrar ediyor.';
+    } else {
+      const shs = shuffle(SH).slice(0, 2), cols = shuffle(CN).slice(0, 3);
+      seq = [0, 1, 2, 3, 4].map(i => ({ sh: shs[i % 2], col: cols[i % 3] })); ans = { sh: shs[1], col: cols[2] };
+      pre = [{ sh: shs[0], col: cols[2] }, { sh: shs[1], col: cols[0] }, { sh: shs[0], col: cols[1] }]; muts = [M.col, M.sh];
+      why = 'Şekiller ikişerli, renkler üçerli sırayla tekrar ediyor.';
+    }
+    const W = (seq.length + 1) * 100;
+    const s = seq.map((c, i) => box(i * 100, 0) + cellG(c, i * 100, 0)).join('') + box(seq.length * 100, 0, 100, 100, true);
+    return picQ({ cat: 'Örüntü', q: 'Şekiller bir kurala göre sıralanmış. Sıradaki şekil hangisi?', v: `<svg viewBox="-2 -2 ${W + 4} 104">${s}</svg>`, why }, ans, wrongs(ans, pre, muts));
   },
+
+  /* 3) Görsel analoji: A → B ise C → ? */
+  analogy() {
+    const v = R(0, 4), c1 = pick(CN), c2 = pick(CN.filter(c => c !== c1));
+    let sh1 = pick(SH), sh2 = pick(SH.filter(s => s !== sh1)), A, B, C, D, why;
+    if (v === 0) { A = { sh: sh1, col: c1 }; B = { sh: sh1, col: c2 }; C = { sh: sh2, col: c1 }; D = { sh: sh2, col: c2 }; why = 'Şeklin rengi değişiyor, şekli aynı kalıyor.'; }
+    if (v === 1) { A = { sh: sh1, col: c1 }; B = { ...A, sz: .55 }; C = { sh: sh2, col: c2 }; D = { ...C, sz: .55 }; why = 'Şekil küçülüyor.'; }
+    if (v === 2) { sh1 = 'ok'; sh2 = pick(['üçgen', 'kalp']); const r = pick([90, 180]); A = { sh: sh1, col: c1 }; B = { ...A, rot: r }; C = { sh: sh2, col: c2 }; D = { ...C, rot: r }; why = 'Şekil aynı miktarda dönüyor.'; }
+    if (v === 3) { A = { sh: sh1, col: c1 }; B = { ...A, n: 3 }; C = { sh: sh2, col: c2 }; D = { ...C, n: 3 }; why = 'Bir şekil üç tane oluyor.'; }
+    if (v === 4) { A = { sh: sh1, col: c1 }; B = { ...A, out: 1 }; C = { sh: sh2, col: c2 }; D = { ...C, out: 1 }; why = 'Şeklin içi boşalıyor.'; }
+    const s = box(0, 0) + cellG(A, 0, 0) + `<text x="115" y="62" font-size="34" font-weight="900" fill="#7a6bb5">➜</text>` + box(150, 0) + cellG(B, 150, 0)
+      + `<line x1="268" y1="10" x2="268" y2="90" stroke="#c9c2ee" stroke-width="4" stroke-dasharray="6 6"/>`
+      + box(285, 0) + cellG(C, 285, 0) + `<text x="400" y="62" font-size="34" font-weight="900" fill="#7a6bb5">➜</text>` + box(435, 0, 100, 100, true);
+    return picQ({ cat: 'Analoji', q: 'Birinci şekil ikinciye nasıl dönüştüyse, üçüncü şekil neye dönüşür?', v: `<svg viewBox="-2 -2 540 104">${s}</svg>`, why },
+      D, wrongs(D, [C, { ...D, sh: sh1 }, v === 0 ? { ...C, sz: .55 } : { ...D, col: c1 }], [M.col, M.n, M.sh]));
+  },
+
+  /* 4) Ayna görüntüsü */
+  mirror() {
+    let p, o; do { p = randGrid(); o = [gMirH(p), p, gMirV(p), gRot(p)]; } while (!distinct(o));
+    const s = gridG(p, 0, 5) + `<line x1="105" y1="0" x2="105" y2="100" stroke="#3a86ff" stroke-width="5" stroke-dasharray="8 5"/><text x="96" y="-4" font-size="16">🪞</text>` + box(118, 0, 100, 100, true);
+    return gridQ({ cat: 'Uzamsal', q: 'Mavi kesikli çizgi bir ayna. Şeklin aynadaki görüntüsü hangisi?', v: `<svg viewBox="-4 -22 226 126">${s}</svg>`,
+      why: 'Aynada sağ ile sol yer değiştirir, üst ve alt aynı kalır.' }, o[0], o.slice(1));
+  },
+
+  /* 5) Döndürme */
+  rotate() {
+    let p, o; do { p = randGrid(); const r1 = gRot(p), r2 = gRot(r1); o = [r1, gRot(r2), r2, gMirH(p)]; } while (!distinct(o) || gKey(o[0]) === gKey(p));
+    const s = gridG(p, 0, 5) + `<text x="104" y="68" font-size="40" font-weight="900" fill="#ff8a3d">↻</text>` + box(140, 0, 100, 100, true);
+    return gridQ({ cat: 'Uzamsal', q: 'Şekil ok yönünde (saat yönünde) çeyrek tur döndürülürse hangisi olur?', v: `<svg viewBox="-4 -4 248 108">${s}</svg>`,
+      why: 'Çeyrek tur dönünce üst kenar sağa, sol kenar üste gelir.' }, o[0], o.slice(1));
+  },
+
+  /* 6) Katlama / simetri tamamlama */
+  fold() {
+    let h, o;
+    do {
+      h = randGrid(3, 2, 2, 3); const m = gMirH(h);
+      const full = h.map((r, i) => [...r, ...m[i]]);
+      const copy = h.map(r => [...r, ...r]);
+      const flip = h.map((r, i) => [...r, ...gMirV(m)[i]]);
+      const odd = full.map(r => r.slice()); const rr = R(0, 2), cc = R(2, 3); odd[rr][cc] = odd[rr][cc] ? 0 : 1;
+      o = [full, copy, flip, odd];
+    } while (!distinct(o));
+    const s = gridG(h, 0, 5) + `<line x1="60" y1="-2" x2="60" y2="102" stroke="#2b2350" stroke-width="4" stroke-dasharray="7 5"/>` + box(64, 2, 66, 96, true);
+    return gridQ({ cat: 'Uzamsal', q: 'Şeklin yarısı verilmiş. Kesikli çizgiye göre katlanıp tamamlanırsa hangisi olur?', v: `<svg viewBox="-4 -6 138 112">${s}</svg>`,
+      why: 'Kesikli çizginin iki yanı birbirinin ayna görüntüsü olmalı.' }, o[0], o.slice(1));
+  },
+
+  /* 7) Farklı olan (döndürülmemiş, ters çevrilmiş) */
+  oddRot() {
+    let p, rots, m;
+    do { p = randGrid(); rots = [p, gRot(p), gRot(gRot(p)), gRot(gRot(gRot(p)))]; m = gMirH(gRot(p)); } while (!distinct([...rots, m]));
+    return gridQ({ cat: 'Uzamsal', q: 'Üç şekil aynı, sadece döndürülmüş. Hangisi farklı?', v: '', why: 'O şekil döndürülmemiş, aynadaki gibi ters çevrilmiş.' }, m, shuffle(rots).slice(0, 3));
+  },
+
+  /* 8) Küp sayma */
+  cubes() {
+    let h; do { h = Array.from({ length: R(2, 4) }, () => R(1, 3)); } while (h.reduce((a, b) => a + b) < 3);
+    const tot = h.reduce((a, b) => a + b), s = 34, dx = 14, dy = -12, base = 3 * s + 16; let g = '';
+    h.forEach((n, i) => { for (let j = 0; j < n; j++) { const x = 4 + i * s, y = base - (j + 1) * s;
+      g += `<polygon points="${x},${y} ${x + dx},${y + dy} ${x + s + dx},${y + dy} ${x + s},${y}" fill="#9fc0ff" stroke="#2b2350" stroke-width="2"/>`
+        + `<polygon points="${x + s},${y} ${x + s + dx},${y + dy} ${x + s + dx},${y + s + dy} ${x + s},${y + s}" fill="#2f5fc7" stroke="#2b2350" stroke-width="2"/>`
+        + `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#4f86f7" stroke="#2b2350" stroke-width="2"/>`; } });
+    return Q({ cat: 'Uzamsal', q: 'Bu yapıda kaç küp var?', v: `<svg viewBox="0 0 ${h.length * s + dx + 10} ${base + 6}">${g}</svg>`,
+      opts: txtOpts(numOpts(tot, 1, 12)), right: String(tot), why: `Her sütundaki küpleri topladık: ${h.join(' artı ')}, toplam ${tot}.` });
+  },
+
+  /* 9) Şekil sayma */
+  shapes() {
+    const v = R(0, 2); let g, ans, q, why;
+    if (v < 2) {
+      const m = v + 2; ans = m * (m + 1) / 2; q = 'Şekilde toplam kaç üçgen var?';
+      g = `<polygon points="50,6 94,94 6,94" fill="#fff3c4" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/>`;
+      for (let k = 1; k < m; k++) g += `<line x1="50" y1="6" x2="${6 + 88 * k / m}" y2="94" stroke="#2b2350" stroke-width="3"/>`;
+      why = m === 2 ? 'İki küçük üçgen ve onların birleştiği bir büyük üçgen: toplam 3.' : 'Üç küçük, iki ikili ve bir büyük üçgen: toplam 6.';
+    } else {
+      ans = 5; q = 'Şekilde toplam kaç kare var?';
+      g = `<rect x="8" y="8" width="84" height="84" fill="#d8f5e5" stroke="#2b2350" stroke-width="3"/><line x1="50" y1="8" x2="50" y2="92" stroke="#2b2350" stroke-width="3"/><line x1="8" y1="50" x2="92" y2="50" stroke="#2b2350" stroke-width="3"/>`;
+      why = 'Dört küçük kare ve hepsini içine alan bir büyük kare: toplam 5.';
+    }
+    return Q({ cat: 'Uzamsal', q, v: `<svg viewBox="0 0 100 100">${g}</svg>`, opts: txtOpts(numOpts(ans, 1, 10)), right: String(ans), why });
+  },
+
+  /* 10) Gölge eşleme */
+  shadow() {
+    const o = shuffle(SHADOW).slice(0, 4), a = o[0];
+    return Q({ cat: 'Görsel algı', q: 'Bu gölge hangisine ait?', v: `<div class="shadow">${a}</div>`, emo: true,
+      opts: o.map(t => ({ t, s: '' })), right: a, why: 'Gölgenin dış çizgisi bu resimle aynı.' });
+  },
+
+  /* 11) Kısa süreli bellek */
+  memory() {
+    const pool = shuffle(THINGS), seen = pool.slice(0, 4), fresh = pool.slice(4, 7), yok = Math.random() < .5;
+    const opts = yok ? [...seen.slice(0, 3), fresh[0]] : [seen[R(0, 3)], ...fresh];
+    return Q({ cat: 'Bellek', q: yok ? 'Gördüğün resimlerden hangisi YOKTU?' : 'Bu resimlerden hangisini GÖRDÜN?', emo: true,
+      memo: `<div class="memo">${seen.join(' ')}</div>`, memoMs: 4500, v: '🙈',
+      opts: opts.map(t => ({ t, s: '' })), right: yok ? fresh[0] : opts[0], why: `Gördüğün resimler şunlardı: ${seen.join(' ')}` });
+  },
+
+  /* 12) Dikkat: belli şekilleri say */
+  attention() {
+    const shs = ['daire', 'üçgen', 'yıldız'], cols = ['kırmızı', 'mavi', 'sarı'];
+    const tg = { sh: pick(shs), col: pick(cols) }, k = R(2, 6), spots = new Set(shuffle([...Array(16).keys()]).slice(0, k));
+    let g = '';
+    for (let i = 0; i < 16; i++) {
+      let c = tg; if (!spots.has(i)) do { c = { sh: pick(shs), col: pick(cols) }; } while (c.sh === tg.sh && c.col === tg.col);
+      g += `<g transform="translate(${(i % 4) * 50} ${Math.floor(i / 4) * 50}) scale(.5)">${cellG({ ...c, sz: .8 })}</g>`;
+    }
+    return Q({ cat: 'Dikkat', q: `Kaç tane ${tg.col} ${tg.sh} var?`, v: `<svg viewBox="-4 -4 208 208">${g}</svg>`,
+      opts: txtOpts(numOpts(k, 1, 9)), right: String(k), why: `Dikkatlice sayınca ${k} tane ${tg.col} ${tg.sh} var.` });
+  },
+
+  /* 13) Yön ve sıra */
+  position() {
+    const row = shuffle(ANIM).slice(0, 5), v = R(0, 2); let ans, q, say;
+    if (v === 0) { const i = R(0, 3); ans = row[i + 1]; q = `${row[i][0]} resminin hemen SAĞINDA hangisi var?`; say = `${row[i][1]} resminin hemen sağında hangisi var?`; }
+    else if (v === 1) { const i = R(1, 4); ans = row[i - 1]; q = `${row[i][0]} resminin hemen SOLUNDA hangisi var?`; say = `${row[i][1]} resminin hemen solunda hangisi var?`; }
+    else { const i = R(1, 4); ans = row[i]; q = `Soldan ${i + 1}. sırada hangisi var?`; say = `Soldan ${ORD[i]} sırada hangisi var?`; }
+    const opts = [ans, ...shuffle(row.filter(r => r !== ans)).slice(0, 3)];
+    return Q({ cat: 'Yön-konum', q, say, emo: true, v: `<div><div class="rowq">${row.map(r => r[0]).join(' ')}</div><div class="lr"><span>⬅ SOL</span><span>SAĞ ➡</span></div></div>`,
+      opts: opts.map(r => ({ t: r[0], s: '' })), right: ans[0], why: `Doğru cevap ${ans[1]}.` });
+  },
+
+  /* 14) Şifre / terazi (sayısal mantık) */
+  cipher() {
+    const v = R(0, 2);
+    if (v === 0) {
+      const [a, b] = shuffle(ANIM).slice(0, 2), va = R(1, 4), vb = R(1, 4), ca = R(1, 2), cb = 3 - ca, ans = ca * va + cb * vb;
+      const items = shuffle([...Array(ca).fill(a), ...Array(cb).fill(b)]);
+      return Q({ cat: 'Sayısal mantık', q: 'Her hayvanın bir sayı değeri var. Son satırın toplamı kaç?',
+        say: `${a[1]} ${va}, ${b[1]} ${vb} ise, ${items.map(x => x[1]).join(', ')} toplam kaç eder?`,
+        v: `<div class="va">${a[0]} = ${va} &nbsp;&nbsp; ${b[0]} = ${vb}<br>${items.map(x => x[0]).join(' + ')} = ❓</div>`,
+        opts: txtOpts(numOpts(ans, 1, 15)), right: String(ans), why: `${items.map(x => x[0] === a[0] ? va : vb).join(' artı ')} eşittir ${ans}.` });
+    }
+    if (v === 1) {
+      const k = R(2, 3), m = R(2, 3), ans = k * m;
+      return Q({ cat: 'Sayısal mantık', q: `1 karpuz, ${k} elma ile dengede. ${m} karpuz kaç elma ile dengede olur?`,
+        v: `<div class="va">🍉 ⚖️ ${'🍎'.repeat(k)}<br>${'🍉'.repeat(m)} ⚖️ ❓🍎</div>`,
+        opts: txtOpts(numOpts(ans, 2, 12)), right: String(ans), why: `Her karpuz için ${k} elma: ${m} kere ${k}, ${ans} eder.` });
+    }
+    const e = pick(['🍓', '⭐', '🍪', '🎈']), x = R(1, 5), n = R(2, 3);
+    return Q({ cat: 'Sayısal mantık', q: `Aynı resimler aynı sayıyı gösteriyor. Bir ${e} kaç eder?`, say: `${n} tane aynı resmin toplamı ${x * n}. Bir tanesi kaç eder?`,
+      v: `<div class="va">${Array(n).fill(e).join(' + ')} = ${x * n}<br>${e} = ❓</div>`,
+      opts: txtOpts(numOpts(x, 1, 10)), right: String(x), why: `${n} kere ${x}, ${x * n} eder.` });
+  },
+
+  /* 15) Sayı örüntüsü */
+  numbers() {
+    const step = pick([1, 2, 2, 3, 5, 10]), st = step >= 5 ? step : R(1, 6), down = step <= 2 && Math.random() < .3;
+    let seq = [0, 1, 2, 3].map(i => st + i * step), ans = st + 4 * step;
+    if (down) { seq = seq.reverse().map(n => n + step); ans = seq[3] - step; }
+    return Q({ cat: 'Sayısal mantık', q: `Sayılar bir kurala göre gidiyor: ${seq.join(', ')}. Sıradaki sayı hangisi?`,
+      v: `<div class="va">${seq.join(' , ')} , ❓</div>`, opts: txtOpts(numOpts(ans, 0, 60)), right: String(ans),
+      why: `Sayılar her adımda ${step} ${down ? 'azalıyor' : 'artıyor'}.` });
+  },
+
+  /* 16) Sözel analoji */
+  verbal() {
+    const a = pick(VERBAL);
+    return Q({ cat: 'Sözel', q: `${a[0]} ile ${a[1]} gibi; ${a[2]} ile hangisi eşleşir?`,
+      v: `<div class="va">${a[4]} ${a[0]} ➜ ${a[1]}<br>${a[5]} ${a[2]} ➜ ❓</div>`,
+      opts: txtOpts([a[3], ...a[6]]), right: a[3], why: `${a[0]} ile ${a[1]} nasıl ilişkiliyse, ${a[2]} ile ${a[3]} de öyle.` });
+  },
+
+  /* 17) Gruba uymayan */
   oddOne() {
-    const groups = [
-      [['🐶','🐱','🐰','🐮'], 'hayvan'], [['🍎','🍌','🍐','🍇'], 'meyve'],
-      [['🚗','🚌','🚲','🚂'], 'taşıt'], [['🌹','🌻','🌷','🌼'], 'çiçek'],
-      [['⚽','🏀','🎾','🏐'], 'top'], [['🥕','🥦','🌽','🍆'], 'sebze']
-    ];
+    const groups = [['🐶', '🐱', '🐰', '🐮'], ['🍎', '🍌', '🍐', '🍇'], ['🚗', '🚌', '🚲', '🚂'], ['🌹', '🌻', '🌷', '🌼'], ['⚽', '🏀', '🎾', '🏐'], ['🥕', '🥦', '🌽', '🍆'], ['✈️', '🚁', '🪁', '🎈']];
     const g = pick(groups); let o = pick(groups); while (o === g) o = pick(groups);
-    const three = shuffle(g[0]).slice(0, 3); const odd = pick(o[0]);
-    return mk('Hangisi diğerlerinden farklı? Gruba uymayanı bul!', '🤔',
-      [...three, odd].map(t => ({ t, s: '' })), { t: odd }, { emo: true });
-  },
-  facts() { return pick(FACTS)(); }
+    const three = shuffle(g).slice(0, 3), odd = pick(o);
+    return Q({ cat: 'Sözel', q: 'Hangisi diğerleriyle aynı grupta değil?', v: '', emo: true,
+      opts: [...three, odd].map(t => ({ t, s: '' })), right: odd, why: 'Diğer üçü aynı gruptan, bu farklı.' });
+  }
 };
 
-/* sabit bilgi soruları */
-const F = (q, visual, right, wrongs, emo) => () => mk(q, visual,
-  [right, ...wrongs].map(t => ({ t, s: emo ? '' : t })), { t: right }, emo ? { emo: true } : {});
-const FACTS = [
-  F('Muz ne renktir?', '🍌', 'Sarı', ['Mavi', 'Mor', 'Siyah']),
-  F('Çimen ne renktir?', '🌱', 'Yeşil', ['Kırmızı', 'Mavi', 'Turuncu']),
-  F('Gökyüzü ne renktir?', '☁️', 'Mavi', ['Yeşil', 'Kahverengi', 'Pembe']),
-  F('Domates ne renktir?', '🍅', 'Kırmızı', ['Mavi', 'Mor', 'Beyaz']),
-  F('Hangi hayvan miyav der?', '🔊 Miyaav!', '🐱', ['🐶', '🐮', '🐔'], true),
-  F('Hangi hayvan hav hav der?', '🔊 Hav hav!', '🐶', ['🐱', '🐑', '🐸'], true),
-  F('Hangi hayvan möö der?', '🔊 Mööö!', '🐮', ['🐷', '🐔', '🐱'], true),
-  F('Hangi hayvan suda yaşar?', '🌊', '🐟', ['🐶', '🐔', '🐴'], true),
-  F('Hangi hayvan uçabilir?', '☁️', '🦅', ['🐢', '🐘', '🐰'], true),
-  F('Bal yapan hayvan hangisi?', '🍯', '🐝', ['🐞', '🐜', '🐛'], true),
-  F('Yağmur yağarken ne kullanırız?', '🌧️', '☂️', ['🕶️', '🩴', '🧤'], true),
-  F('Dişlerimizi neyle fırçalarız?', '😁', '🪥', ['🥄', '✏️', '🔨'], true),
-  F('Hangisi bir meyvedir?', '🧺', '🍎', ['🥕', '🥦', '🧅'], true),
-  F('Hangisi bir taşıttır?', '🛣️', '🚌', ['🏠', '🌳', '📚'], true),
-  F('Üçgen hangisi?', '📐', '🔺', ['🟦', '⚪', '⭐'], true),
-  F('Daire şeklinde olan hangisi?', '⭕', '⚪', ['🔺', '🟥', '🔶'], true),
-  F('Kare şeklinde olan hangisi?', '⬛', '🟩', ['🔺', '🔵', '⭐'], true),
-  F('Üçgenin kaç köşesi vardır?', '🔺', '3', ['4', '2', '5']),
-  F('Karenin kaç kenarı vardır?', '🟥', '4', ['3', '5', '6']),
-  F('Bir haftada kaç gün vardır?', '📅', '7', ['5', '10', '12']),
-  F('Bir elimizde kaç parmak vardır?', '🖐️', '5', ['4', '6', '10']),
-  F('Pazartesiden sonra hangi gün gelir?', '📅 Pazartesi ➡ ❓', 'Salı', ['Pazar', 'Cuma', 'Cumartesi']),
-  F('Cumadan sonra hangi gün gelir?', '📅 Cuma ➡ ❓', 'Cumartesi', ['Perşembe', 'Pazartesi', 'Salı']),
-  F('Hangi mevsimde kar yağar?', '☃️', 'Kış', ['Yaz', 'İlkbahar', 'Sonbahar']),
-  F('Denize girdiğimiz sıcak mevsim hangisi?', '🏖️', 'Yaz', ['Kış', 'Sonbahar', 'İlkbahar']),
-  F('Sıcak kelimesinin zıttı nedir?', '🔥 ↔ ❓', 'Soğuk', ['Büyük', 'Uzun', 'Hızlı']),
-  F('Büyük kelimesinin zıttı nedir?', '🐘 ↔ ❓', 'Küçük', ['Sıcak', 'Mutlu', 'Yavaş']),
-  F('Gece kelimesinin zıttı nedir?', '🌙 ↔ ❓', 'Gündüz', ['Akşam', 'Yıldız', 'Uyku']),
-  F('Hızlı kelimesinin zıttı nedir?', '🐇 ↔ ❓', 'Yavaş', ['Uzun', 'Kısa', 'Güzel']),
-  F('Açık kelimesinin zıttı nedir?', '🚪 ↔ ❓', 'Kapalı', ['Büyük', 'Sıcak', 'Yeni']),
-  F('Kuş uçar, balık ne yapar?', '🐦 ➡ uçar<br>🐟 ➡ ❓', 'Yüzer', ['Uçar', 'Koşar', 'Uyur']),
-  F('Hangisi daha ağırdır?', '⚖️', '🐘', ['🐭', '🐤', '🐜'], true),
-  F('Hangisi daha uzundur?', '📏', '🦒', ['🐢', '🐰', '🐱'], true),
-  F('Gece gökyüzünde ne görürüz?', '🌃', '🌙', ['🌈', '☀️', '🌻'], true),
-  F('Hangisi sıcaktır?', '🌡️', '☀️', ['❄️', '🧊', '⛄'], true),
-  F('Okulda yazı yazmak için ne kullanırız?', '📒', '✏️', ['🍴', '🧹', '🪣'], true),
-  F('Ateşi kim söndürür?', '🔥🚒', '🧑‍🚒', ['🧑‍🍳', '🧑‍🌾', '🧑‍🎨'], true),
-  F('Hastalanınca kime gideriz?', '🤒', '🧑‍⚕️', ['🧑‍🍳', '👮', '🧑‍🚀'], true),
-  F('Trafikte kırmızı ışık yanınca ne yaparız?', '🚦', 'Dururuz', ['Koşarız', 'Geçeriz', 'Zıplarız']),
-  F('İnek bize ne verir?', '🐄', '🥛', ['🍯', '🥚', '🧶'], true),
-  F('Tavuk bize ne verir?', '🐔', '🥚', ['🥛', '🍯', '🧀'], true)
+/* [A, B, C, doğru, A emoji, C emoji, yanlışlar] */
+const VERBAL = [
+  ['El', 'Eldiven', 'Ayak', 'Çorap', '🖐️', '🦶', ['Şapka', 'Yüzük', 'Saat']],
+  ['Kuş', 'Yuva', 'Arı', 'Kovan', '🐦', '🐝', ['Ağaç', 'Çiçek', 'Bal']],
+  ['Balık', 'Su', 'Kuş', 'Gökyüzü', '🐟', '🐦', ['Toprak', 'Mağara', 'Kum']],
+  ['Göz', 'Görmek', 'Kulak', 'Duymak', '👁️', '👂', ['Koklamak', 'Tatmak', 'Yürümek']],
+  ['Kalem', 'Yazmak', 'Makas', 'Kesmek', '✏️', '✂️', ['Silmek', 'Boyamak', 'Okumak']],
+  ['Gündüz', 'Güneş', 'Gece', 'Ay', '🏙️', '🌃', ['Bulut', 'Yağmur', 'Gökkuşağı']],
+  ['Kardan adam', 'Kış', 'Kumdan kale', 'Yaz', '⛄', '🏖️', ['Kış', 'Sonbahar', 'Gece']],
+  ['Doktor', 'Hastane', 'Öğretmen', 'Okul', '🧑‍⚕️', '🧑‍🏫', ['Market', 'Park', 'Fırın']],
+  ['İnek', 'Süt', 'Tavuk', 'Yumurta', '🐄', '🐔', ['Bal', 'Peynir', 'Yün']],
+  ['Ağaç', 'Yaprak', 'Kuş', 'Tüy', '🌳', '🐦', ['Pul', 'Kabuk', 'Diken']],
+  ['Büyük', 'Küçük', 'Uzun', 'Kısa', '🐘', '🦒', ['Geniş', 'Yüksek', 'Ağır']],
+  ['Aç', 'Yemek', 'Susamış', 'Su', '😋', '🥵', ['Uyku', 'Oyun', 'Kitap']],
+  ['Araba', 'Yol', 'Gemi', 'Deniz', '🚗', '🚢', ['Ray', 'Gökyüzü', 'Köprü']],
+  ['Ayakkabı', 'Ayak', 'Şapka', 'Baş', '👟', '👒', ['El', 'Boyun', 'Diz']],
+  ['Kedi', 'Yavru kedi', 'Köpek', 'Yavru köpek', '🐈', '🐕', ['Yavru kedi', 'Kuzu', 'Civciv']]
 ];
 
-const KINDS = ['count','count','add','add','addNum','sub','subNum','bigger','nextNum','before','pattern','pattern','oddOne','oddOne','facts','facts','facts','facts'];
+const KINDS = ['matrix', 'matrix', 'matrix', 'pattern', 'pattern', 'pattern', 'analogy', 'analogy', 'mirror', 'rotate', 'fold', 'oddRot',
+  'cubes', 'cubes', 'shapes', 'shadow', 'memory', 'memory', 'attention', 'attention', 'position', 'cipher', 'cipher', 'numbers', 'verbal', 'verbal', 'oddOne'];
 
 function speakText(q) {
   const spoken = q.opts.map(o => o.s).filter(Boolean);
-  return spoken.length === q.opts.length ? `${q.q} ... Seçenekler: ${spoken.join(', ')}.` : q.q;
+  const base = q.say || q.q;
+  return spoken.length === q.opts.length ? `${base} ... Seçenekler: ${spoken.join(', ')}.` : base;
 }
 
 /* =========================================================
    OYUN
    ========================================================= */
 const $ = id => document.getElementById(id);
-const ROUND = 10;
-let st = { i: 0, correct: 0, q: null, tries: 0, lock: false, lastKind: '', seen: new Set() };
+let RUN = 0;
+let st = { mode: 'practice', total: 10, i: 0, correct: 0, q: null, tries: 0, lock: true, lastKind: '', seen: new Set(), cats: {}, t0: 0, run: 0 };
+const later = (fn, ms) => { const r = st.run; setTimeout(() => { if (r === st.run && $('gameScreen').classList.contains('on')) fn(); }, ms); };
 
 function heroSVG(el) {
   el.innerHTML = '';
@@ -486,56 +704,95 @@ function bubble(text, ms = 2200) {
   const b = $('bubble'); b.textContent = text; b.classList.add('show');
   clearTimeout(bubble.t); bubble.t = setTimeout(() => b.classList.remove('show'), ms);
 }
+const mmss = ms => { const s = Math.floor(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+function pill() {
+  $('qPill').textContent = `${Math.min(st.i + 1, st.total)} / ${st.total}` + (st.mode === 'exam' ? ` · ⏱ ${mmss(Date.now() - st.t0)}` : '');
+}
+setInterval(() => { if (st.mode === 'exam' && $('gameScreen').classList.contains('on')) pill(); }, 1000);
+
+function makeQuestion() {
+  for (let g = 0; g < 40; g++) {
+    let k; do { k = pick(KINDS); } while (k === st.lastKind);
+    const q = GEN[k]();
+    if (!q) continue;
+    const sig = k + (q.say || q.q) + q.right;
+    if (st.seen.has(sig) && g < 30) continue;
+    st.lastKind = k; st.seen.add(sig);
+    return q;
+  }
+  return GEN.matrix();
+}
 
 function newQuestion() {
-  let q, guard = 0;
-  do {
-    let k; do { k = pick(KINDS); } while (k === st.lastKind && k !== 'facts');
-    st.lastKind = k; q = GEN[k](); guard++;
-  } while (st.seen.has(q.q) && guard < 20);
-  st.seen.add(q.q);
-  st.q = q; st.tries = 0; st.lock = false;
+  const q = makeQuestion();
+  st.q = q; st.tries = 0; st.lock = true;
+  pill();
+  $('prog').style.width = (st.i / st.total * 100) + '%';
+  $('cat').textContent = q.cat;
+  if (q.memo) {
+    $('qtext').textContent = 'Resimlere dikkatlice bak ve aklında tut! 👀';
+    $('visual').innerHTML = q.memo;
+    $('opts').innerHTML = '<div class="wait">⏳</div>';
+    Speech.say('Resimlere dikkatlice bak ve aklında tut!');
+    later(showQuestion, q.memoMs);
+  } else showQuestion();
+}
 
-  $('qPill').textContent = `${st.i + 1} / ${ROUND}`;
-  $('prog').style.width = (st.i / ROUND * 100) + '%';
+function showQuestion() {
+  const q = st.q;
+  st.lock = false;
   $('qtext').textContent = q.q;
-  const v = $('visual'); v.innerHTML = q.visual || '';
-  v.classList.toggle('small', (q.visual || '').length > 22);
-  const box = $('opts');
-  box.style.gridTemplateColumns = q.opts.length === 3 ? '1fr 1fr 1fr' : '1fr 1fr';
+  $('visual').innerHTML = q.v || '';
+  const pic = q.opts.every(o => o.h), box = $('opts');
+  box.className = 'opts n' + q.opts.length + (pic ? ' pics' : '') + (q.v ? '' : ' large');
   box.innerHTML = '';
-  q.opts.forEach(o => {
+  q.opts.forEach((o, i) => {
     const b = document.createElement('button');
-    b.className = 'opt' + (q.emo || /\p{Extended_Pictographic}/u.test(o.t) ? ' emo' : '');
-    b.textContent = o.t;
+    b.className = 'opt' + (o.h ? ' pic' : '') + (q.emo ? ' emo' : '');
+    if (o.h) b.innerHTML = `<span class="lt">${'ABCD'[i]}</span>` + o.h; else b.textContent = o.t;
     b.onclick = () => answer(b, o);
     box.appendChild(b);
   });
-  setTimeout(() => Speech.say(speakText(q)), 350);
+  later(() => Speech.say(speakText(q)), 300);
+}
+
+function tally(ok) {
+  const c = st.cats[st.q.cat] || (st.cats[st.q.cat] = { ok: 0, n: 0 });
+  c.n++; if (ok) c.ok++;
+}
+
+function reveal(msgStart) {
+  st.lock = true;
+  [...$('opts').children].forEach((b, i) => { b.disabled = true; if (st.q.opts[i] && st.q.opts[i].t === st.q.right) b.classList.add('right'); });
+  bubble('Doğrusu bu 👇', 3500);
+  Speech.say(`${msgStart} ${st.q.why || ''}`);
+  later(next, 4200);
 }
 
 function answer(btn, o) {
   if (st.lock || btn.disabled) return;
-  const hero = $('hero');
   if (o.t === st.q.right) {
     st.lock = true;
     btn.classList.add('right');
     [...$('opts').children].forEach(b => b.disabled = true);
     Save.d.stars++; Save.d.answered++;
     if (st.tries === 0) {
-      st.correct++;
+      st.correct++; tally(true);
       grantPower();
     } else {
-      Speech.say(`Evet! Doğru cevap ${o.s || ''}. Bu sefer bir yıldız kazandın!`);
+      Speech.say(`Evet, buldun! ${st.q.why || ''} Bir yıldız kazandın!`);
       bubble('Aferin! ⭐');
       setHeroAnim('a-happy', 1000);
       Save.put(); renderPowers();
-      setTimeout(next, 2400);
+      later(next, 3200);
     }
   } else {
     st.tries++;
     btn.classList.add('wrong'); btn.disabled = true;
     setHeroAnim('a-sad', 1000, true);
+    if (st.tries === 1) tally(false);
+    if (st.mode === 'exam') return reveal('Olmadı.');
+    if (st.tries >= 2) return reveal('Bu sefer olmadı, birlikte bakalım.');
     const msg = pick(['Hmm, olmadı. Bir daha dene!', 'Az kaldı! Tekrar dene!', 'Düşün bakalım, yapabilirsin!']);
     bubble(msg); Speech.say(msg);
   }
@@ -544,7 +801,6 @@ function answer(btn, o) {
 function setHeroAnim(cls, ms, sad) {
   const h = $('hero');
   h.className = h.className.replace(/\ba-\S+/g, '').replace(/\bsad\b|\bflap\b/g, '').trim();
-  void h.offsetWidth;
   h.style.animation = 'none'; void h.offsetWidth; h.style.animation = '';
   h.classList.add(cls); if (sad) h.classList.add('sad');
   clearTimeout(setHeroAnim.t);
@@ -556,7 +812,6 @@ function grantPower() {
   if (Save.d.powers < POWERS.length) { idx = Save.d.powers; Save.d.powers++; isNew = true; }
   else {
     idx = R(0, POWERS.length - 1);
-    // her 5 doğruda bir seviye atla
     if (Save.d.answered % 5 === 0) { Save.d.level++; isNew = 'level'; }
   }
   Save.put();
@@ -569,13 +824,13 @@ function grantPower() {
 
   if (isNew === true) {
     Speech.say(`${praise} Doğru cevap! Zıpzıp yeni bir güç kazandı: ${p.name}!`);
-    setTimeout(() => showUnlock(p.ico, p.name, p.desc), 2300);
+    later(() => showUnlock(p.ico, p.name, p.desc), 2300);
   } else if (isNew === 'level') {
     Speech.say(`${praise} Zıpzıp seviye atladı! Yeni pelerin rengi!`);
-    setTimeout(() => showUnlock('🏅', `Seviye ${Save.d.level}`, 'Zıpzıp\'ın pelerini yeni bir renge büründü!'), 2300);
+    later(() => showUnlock('🏅', `Seviye ${Save.d.level}`, 'Zıpzıp\'ın pelerini yeni bir renge büründü!'), 2300);
   } else {
     Speech.say(`${praise} Doğru cevap! ${p.name} gücü!`);
-    setTimeout(next, 2600);
+    later(next, st.mode === 'exam' ? 2000 : 2600);
   }
 }
 
@@ -584,7 +839,7 @@ function showUnlock(ico, name, desc) {
   $('overlay').classList.add('on');
   burst(['🎉', '⭐', '✨', '🎊'], 24, document.body);
 }
-$('unBtn').onclick = () => { $('overlay').classList.remove('on'); Speech.stop(); next(); };
+$('unBtn').onclick = () => { $('overlay').classList.remove('on'); Speech.stop(); if ($('gameScreen').classList.contains('on')) next(); };
 
 /* ---------- efektler ---------- */
 function particle(ch, x, y, layer) {
@@ -636,28 +891,33 @@ function playPower(id) {
 /* ---------- akış ---------- */
 function next() {
   st.i++;
-  if (st.i >= ROUND) return endRound();
+  if (st.i >= st.total) return endRound();
   newQuestion();
 }
-function startRound() {
-  st = { i: 0, correct: 0, q: null, tries: 0, lock: false, lastKind: '', seen: st.seen || new Set() };
-  if (st.seen.size > 80) st.seen.clear();
+function startRound(mode) {
+  const seen = st.seen.size > 150 ? new Set() : st.seen;
+  st = { mode, total: mode === 'exam' ? 20 : 10, i: 0, correct: 0, q: null, tries: 0, lock: true, lastKind: '', seen, cats: {}, t0: Date.now(), run: ++RUN };
   show('gameScreen');
   heroSVG($('hero')); dressHero($('hero')); renderPowers();
-  bubble('Hadi başlayalım! 💪');
+  bubble(mode === 'exam' ? 'Deneme sınavı başlıyor! 📝' : 'Hadi başlayalım! 💪');
   newQuestion();
 }
 function endRound() {
+  const c = st.correct, n = st.total, time = mmss(Date.now() - st.t0);
+  st.run = ++RUN;
   $('prog').style.width = '100%';
   show('endScreen');
   heroSVG($('endHero')); $('endHero').className = 'start-hero hero'; dressHero($('endHero'));
-  const c = st.correct;
-  $('endTitle').textContent = c >= 8 ? 'Süper Kahraman! 🏆' : c >= 5 ? 'Çok iyi! 🎉' : 'Güzel deneme! 💪';
-  $('endStats').innerHTML = `${ROUND} sorudan <b>${c}</b> tanesini ilk denemede bildin!<br>Zıpzıp'ın ${Save.d.powers} / ${POWERS.length} süper gücü var.`;
-  Speech.say(`${ROUND} sorudan ${c} tanesini ilk denemede bildin! ${c >= 5 ? 'Harikasın!' : 'Bir dahaki sefere daha iyi olacak!'}`);
+  $('endTitle').textContent = c >= n * .8 ? 'Süper Kahraman! 🏆' : c >= n / 2 ? 'Çok iyi! 🎉' : 'Güzel deneme! 💪';
+  const rows = Object.entries(st.cats).map(([k, v]) =>
+    `<tr><td>${k}</td><td>${'⭐'.repeat(v.ok)}${'○'.repeat(v.n - v.ok)}</td><td>${v.ok}/${v.n}</td></tr>`).join('');
+  $('endStats').innerHTML = `${n} sorudan <b>${c}</b> tanesini ilk denemede bildin!` + (st.mode === 'exam' ? `<br>Süre: <b>${time}</b>` : '')
+    + `<table class="res">${rows}</table>Zıpzıp'ın ${Save.d.powers} / ${POWERS.length} süper gücü var.`;
+  Speech.say(`${n} sorudan ${c} tanesini ilk denemede bildin! ${c >= n / 2 ? 'Harikasın!' : 'Çalıştıkça daha iyi olacak!'}`);
   burst(['🎉', '⭐', '🎊', '✨'], 30, document.body, innerWidth / 2, innerHeight / 3);
 }
 function show(id) {
+  if (id !== 'gameScreen') st.run = ++RUN;
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
   if (id === 'startScreen') refreshStart();
 }
@@ -666,11 +926,12 @@ function refreshStart() {
   $('startStats').textContent = Save.d.stars ? `⭐ ${Save.d.stars} yıldız · 💪 ${Save.d.powers} süper güç` : '';
 }
 
-$('startBtn').onclick = () => { Speech.say('Merhaba! Ben Zıpzıp! Soruları doğru bilirsen süper güçler kazanacağım!'); setTimeout(startRound, 200); };
-$('againBtn').onclick = () => { Speech.stop(); startRound(); };
+$('startBtn').onclick = () => { Speech.say('Merhaba! Ben Zıpzıp! Soruları doğru bilirsen süper güçler kazanacağım!'); setTimeout(() => startRound('practice'), 200); };
+$('examBtn').onclick = () => { Speech.say('Deneme sınavı başlıyor. Yirmi soru var. Her soruya bir hakkın var. Bol şans!'); setTimeout(() => startRound('exam'), 200); };
+$('againBtn').onclick = () => { Speech.stop(); startRound(st.mode || 'practice'); };
 $('endHomeBtn').onclick = () => { Speech.stop(); show('startScreen'); };
 $('homeBtn').onclick = () => { Speech.stop(); show('startScreen'); };
-$('speakBtn').onclick = () => st.q && Speech.say(speakText(st.q));
+$('speakBtn').onclick = () => st.q && !st.lock && Speech.say(speakText(st.q));
 $('resetBtn').onclick = () => {
   const b = $('resetBtn');
   if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '⚠️ Emin misin? Tekrar dokun'; setTimeout(() => { delete b.dataset.sure; b.textContent = '🔄 Baştan başla'; }, 3000); return; }
@@ -680,7 +941,7 @@ $('resetBtn').onclick = () => {
 function syncMute() { $('muteBtn').textContent = Speech.muted ? '🔇' : '🔊'; }
 $('muteBtn').onclick = () => {
   Speech.muted = !Speech.muted; try { localStorage.setItem('zz_muted', Speech.muted ? '1' : '0'); } catch (e) {}
-  syncMute(); if (Speech.muted) Speech.stop(); else if (st.q) Speech.say(speakText(st.q));
+  syncMute(); if (Speech.muted) Speech.stop(); else if (st.q && !st.lock) Speech.say(speakText(st.q));
 };
 
 Speech.init(); syncMute(); refreshStart();

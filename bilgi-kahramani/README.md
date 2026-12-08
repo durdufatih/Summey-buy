@@ -1,14 +1,12 @@
 # 🦸 Bilgi Kahramanı Zıpzıp
 
-1. sınıf öğrencileri için genel yetenek oyunu. Sorular **sesli okunur**, çocuk
+1. sınıf öğrencileri için **BİLSEM tarzı** genel yetenek oyunu (matris, şekil örüntüsü, görsel ve sözel analoji, ayna, döndürme, katlama, küp ve şekil sayma, gölge, bellek, dikkat, yön, şifre ve terazi). Alıştırma modu ve 20 soruluk süreli **deneme sınavı** modu var. Sorular **sesli okunur**, çocuk
 cevabı seçer; her doğru cevapta kahraman **Zıpzıp yeni bir süper güç** kazanır
 ve bu güç animasyonla gösterilir (zıplama, uçma, süper hız, kalkan, ateş topu,
 buz, görünmezlik, dev olma, gökkuşağı, ışınlanma, şimşek, yıldız kral).
 12 gücün hepsi açılınca Zıpzıp seviye atlar ve pelerininin rengi değişir.
 
-**Soru türleri:** sayma, toplama, çıkarma, büyük-küçük, sayı örüntüleri,
-önce/sonra gelen sayı, şekil örüntüleri, farklı olanı bulma, renkler,
-hayvanlar, şekiller, günler, mevsimler, zıt anlamlılar, meslekler, günlük hayat.
+**Deneme sınavı:** 20 soru, her soruya tek hak, süre tutulur; sonunda konu konu (Matris, Örüntü, Analoji, Uzamsal, Bellek, Dikkat, Sayısal mantık, Sözel…) sonuç tablosu gösterilir. Yanlış cevapta doğru seçenek açıklamasıyla gösterilir.
 
 ## 📱 Telefona kurma (Android)
 
