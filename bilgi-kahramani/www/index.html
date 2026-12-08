@@ -10,6 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Bilgi Kahramanı Zıpzıp</title>
+<meta name="claude:search" content="Birinci sınıf çocukları için sesli okunan genel yetenek soruları oyunu. Çocuk sayma, toplama, örüntü, renk ve hayvan sorularını cevaplar; her doğru cevapta pelerinli kahraman Zıpzıp uçma, kalkan, ateş topu gibi animasyonlu süper güçler kazanır. Renkli, büyük düğmeli, telefona uygun bir eğitim oyunu.">
 <style>
   :root{
     --bg1:#6a4cd6; --bg2:#3aa0e8; --card:#ffffff; --ink:#2b2350;
@@ -245,7 +246,7 @@
    SES: Android uygulamasında yerel TTS, tarayıcıda Web Speech
    ========================================================= */
 const Speech = {
-  muted: localStorage.getItem('zz_muted') === '1',
+  muted: (() => { try { return localStorage.getItem('zz_muted') === '1'; } catch (e) { return false; } })(),
   voice: null,
   native() {
     const C = window.Capacitor;
@@ -311,8 +312,8 @@ const CAPES = ['#ef4f5f', '#ff8a3d', '#2fbf71', '#9b5de5', '#3a86ff', '#ff5fa2',
    KAYIT
    ========================================================= */
 const Save = {
-  d: JSON.parse(localStorage.getItem('zz_save') || '{"powers":0,"stars":0,"level":0,"answered":0}'),
-  put() { localStorage.setItem('zz_save', JSON.stringify(this.d)); }
+  d: (() => { try { return JSON.parse(localStorage.getItem('zz_save')) || null; } catch (e) { return null; } })() || { powers: 0, stars: 0, level: 0, answered: 0 },
+  put() { try { localStorage.setItem('zz_save', JSON.stringify(this.d)); } catch (e) {} }
 };
 
 /* =========================================================
@@ -671,13 +672,14 @@ $('endHomeBtn').onclick = () => { Speech.stop(); show('startScreen'); };
 $('homeBtn').onclick = () => { Speech.stop(); show('startScreen'); };
 $('speakBtn').onclick = () => st.q && Speech.say(speakText(st.q));
 $('resetBtn').onclick = () => {
-  if (confirm('Tüm yıldızlar ve süper güçler silinsin mi?')) {
-    Save.d = { powers: 0, stars: 0, level: 0, answered: 0 }; Save.put(); refreshStart();
-  }
+  const b = $('resetBtn');
+  if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '⚠️ Emin misin? Tekrar dokun'; setTimeout(() => { delete b.dataset.sure; b.textContent = '🔄 Baştan başla'; }, 3000); return; }
+  delete b.dataset.sure; b.textContent = '🔄 Baştan başla';
+  Save.d = { powers: 0, stars: 0, level: 0, answered: 0 }; Save.put(); refreshStart();
 };
 function syncMute() { $('muteBtn').textContent = Speech.muted ? '🔇' : '🔊'; }
 $('muteBtn').onclick = () => {
-  Speech.muted = !Speech.muted; localStorage.setItem('zz_muted', Speech.muted ? '1' : '0');
+  Speech.muted = !Speech.muted; try { localStorage.setItem('zz_muted', Speech.muted ? '1' : '0'); } catch (e) {}
   syncMute(); if (Speech.muted) Speech.stop(); else if (st.q) Speech.say(speakText(st.q));
 };
 
