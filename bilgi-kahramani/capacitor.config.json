@@ -1,0 +1,6 @@
+{
+  "appId": "com.zipzip.bilgikahramani",
+  "appName": "Zıpzıp",
+  "webDir": "www",
+  "android": { "backgroundColor": "#6a4cd6" }
+}

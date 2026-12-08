@@ -1,0 +1,68 @@
+name: Zıpzıp Android APK
+
+on:
+  push:
+    branches:
+      - ccr-9edda5d6-4zp5dz
+      - main
+    paths:
+      - 'bilgi-kahramani/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bilgi-kahramani
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Bağımlılıkları kur
+        run: npm install
+
+      - name: Android projesini oluştur
+        run: |
+          npx cap add android
+          npx capacitor-assets generate --android --iconBackgroundColor '#6a4cd6' --splashBackgroundColor '#6a4cd6' || echo "ikon üretimi atlandı"
+          npx cap sync android
+          # Sadece dikey ekran
+          sed -i 's#<activity#<activity android:screenOrientation="portrait"#' android/app/src/main/AndroidManifest.xml
+
+      - name: APK derle
+        working-directory: bilgi-kahramani/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../Zipzip.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Zipzip-apk
+          path: bilgi-kahramani/Zipzip.apk
+
+      - name: İndirme sayfasına (Release) koy
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: zipzip-latest
+          name: Zıpzıp - Bilgi Kahramanı (Android)
+          make_latest: true
+          body: |
+            📱 Telefondan **Zipzip.apk** dosyasına dokunup indirin, sonra açıp "Yükle" deyin.
+            (İlk seferde "Bilinmeyen kaynaklardan yüklemeye izin ver" seçeneğini açmanız gerekebilir.)
+          files: bilgi-kahramani/Zipzip.apk

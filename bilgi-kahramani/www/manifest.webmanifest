@@ -1,0 +1,16 @@
+{
+  "name": "Bilgi Kahramanı Zıpzıp",
+  "short_name": "Zıpzıp",
+  "description": "1. sınıf genel yetenek soruları: doğru bil, Zıpzıp süper güç kazansın!",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#6a4cd6",
+  "theme_color": "#5b3cc4",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
