@@ -12,8 +12,9 @@ hayvanlar, şekiller, günler, mevsimler, zıt anlamlılar, meslekler, günlük 
 
 ## 📱 Telefona kurma (Android)
 
-1. GitHub'da depo sayfasında **Releases → "Zıpzıp - Bilgi Kahramanı"** bölümüne girin.
-2. **Zipzip.apk** dosyasını telefondan indirin ve açın → **Yükle**.
+1. Telefondan şu bağlantıyı açın, **Zipzip.apk** inecek:
+   https://github.com/durdufatih/Summey-buy/raw/ccr-9edda5d6-4zp5dz/bilgi-kahramani/indir/Zipzip.apk
+2. İnen dosyaya dokunun → **Yükle**.
 3. İlk seferde "Bilinmeyen kaynaklardan yüklemeye izin ver" demeniz gerekebilir.
 
 APK, `bilgi-kahramani/` klasörüne yapılan her push'ta GitHub Actions
